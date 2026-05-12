@@ -94,6 +94,10 @@ make -j6
 sudo ./inspire_g1
 # Do the following instead if you want to skip hand whose serial port failed to be opened:
 sudo ./inspire_g1 -k
+# Do the following instead if you want to use unique device names (/dev/inspire_left, /dev/inspire_right):
+../udev/setup_g1_udev_for_unique_device_names.sh <ARGUMENTS>  # You have to call this script once every time you change the USB connection tree of each hand. Check what should be set as ARGUMENTS by running ../udev/setup_g1_udev_for_unique_device_names.sh without ARGUMENTS
+sudo ./inspire_g1 -u
+# You can use -k and -u at the same time
 # Terminal 2. Run example
 ./hand_example
 ```

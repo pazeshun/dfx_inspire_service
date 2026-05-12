@@ -14,7 +14,14 @@ public:
   {
     try
     {
-      serial1 = std::make_shared<SerialPort>("/dev/ttyUSB1", B115200);
+      if(param::use_uni_dev_n)
+      {
+        serial1 = std::make_shared<SerialPort>("/dev/inspire_right", B115200);
+      }
+      else
+      {
+        serial1 = std::make_shared<SerialPort>("/dev/ttyUSB1", B115200);
+      }
       is_serial1 = true;
     }
     catch(const std::runtime_error& e)
@@ -32,7 +39,14 @@ public:
     }
     try
     {
-      serial2 = std::make_shared<SerialPort>("/dev/ttyUSB2", B115200);
+      if(param::use_uni_dev_n)
+      {
+        serial2 = std::make_shared<SerialPort>("/dev/inspire_left", B115200);
+      }
+      else
+      {
+        serial2 = std::make_shared<SerialPort>("/dev/ttyUSB2", B115200);
+      }
       is_serial2 = true;
     }
     catch(const std::runtime_error& e)

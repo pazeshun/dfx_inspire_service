@@ -16,6 +16,7 @@ inline std::string serial_port;
 inline std::string network; 
 inline std::string ns; 
 inline bool skip_non_hand;
+inline bool use_uni_dev_n;
 inline float threhold;
 
 po::variables_map helper(int argc, char** argv)
@@ -35,6 +36,8 @@ po::variables_map helper(int argc, char** argv)
     ("namespace", po::value<std::string>(&ns)->default_value("inspire"), "DDS topic namespace")
     ("skip-nonexistent-hand,k", po::bool_switch(&skip_non_hand),
      "(Only for G1) Skip hand whose serial port failed to be opened")
+    ("use-unique-device-name,u", po::bool_switch(&use_uni_dev_n),
+     "(Only for G1) Use unique device names (/dev/inspire_left, /dev/inspire_right)")
     ;
 
   po::variables_map vm;
